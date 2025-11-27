@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polina Dorokhova - Personal Stylist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css2?family=Segoe+Print&display=swap' rel='stylesheet'>
+    <!-- Добавляем шрифт Open Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые сбросы стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Стили для всей страницы */
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url('фон.JPG');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            border: 5px solid white;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            position: relative;
+            overflow-x: hidden;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Основная колонка */
+        .column {
+            width: 90%;
+            max-width: 400px;
+            background-color: #61584D;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: relative;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Контактная колонка */
+        .contacts-column {
+            width: 90%;
+            max-width: 400px;
+            background-color: #F0E9D9;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: relative;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #AAA1A1;
+            border-radius: 5px;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #666060;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #666060;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #555;
+        }
+
+        .submit-btn:disabled {
+            background-color: #999;
+            cursor: not-allowed;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+            z-index: 2001;
+        }
+
+        .success-message, .error-message {
+            display: none;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .success-message { color: #2ecc71; }
+        .error-message { color: #e74c3c; }
+
+        /* Боковое меню */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background-color: #333;
+            color: white;
+            transition: left 0.3s ease;
+            z-index: 1000;
+            padding: 70px 20px 20px 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        /* Кнопка меню */
+        .menu-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .menu-line {
+            width: 100%;
+            height: 3px;
+            background-color: #AAA1A1;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-button.active .menu-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-button.active .menu-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-button.active .menu-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Пункты меню */
+        .menu-item {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: white;
+            margin-bottom: 15px;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-item:hover {
+            background-color: #555;
+        }
+
+        /* Секции контента */
+        .header-section {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #F0E9D9;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .profession {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: #F0E9D9;
+            font-weight: 400;
+            margin-bottom: 20px;
+            text-transform: lowercase;
+        }
+
+        .photo {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 0;
+            margin-bottom: 15px;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: #F0E9D9;
+            font-weight: 400;
+            margin-bottom: 20px;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        /* Кнопка "записаться" с новым цветом */
+        .action-button {
+            background-color: #61584D; /* Новый цвет */
+            color: #F0E9D9; /* Изменяем цвет текста для контраста */
+            border: none;
+            border-radius: 0px;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            cursor: pointer;
+            width: 150px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            padding: 0;
+            position: relative;
+            margin-left: auto;
+            margin-bottom: 30px;
+        }
+
+        .action-button::before,
+        .action-button::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 1px;
+            background-color: #F0E9D9; /* Меняем цвет линий на светлый */
+            transition: all 0.3s ease;
+        }
+
+        .action-button::before {
+            top: 5px;
+        }
+
+        .action-button::after {
+            bottom: 5px;
+        }
+
+        .action-button:hover {
+            color: #F0E9D9;
+            background-color: #5a5549; /* Темнее при наведении */
+        }
+
+        .action-button:hover::before,
+        .action-button:hover::after {
+            background-color: #F0E9D9;
+            width: 140px;
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: #F0E9D9;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .goal-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .small-photo {
+            width: 100%;
+            max-width: 160px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 0px;
+            margin-top: 60px; /* Добавляем отступ сверху */
+        }
+
+        /* ИЗМЕНЕНИЕ: Заменяем шрифт на Open Sans для текста цели */
+        .goal-text {
+            width: 100%;
+            font-family: 'Open Sans', sans-serif; /* Новый шрифт */
+            font-size: 14px;
+            color: #F0E9D9;
+            font-weight: 400;
+            line-height: 1.6; /* Увеличиваем межстрочный интервал для лучшей читаемости */
+            text-align: left;
+        }
+
+        .paragraph {
+            margin-bottom: 15px;
+        }
+
+        /* Услуги */
+        .services-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .service-column {
+            background-color: #333;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .service-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            color: #F0E9D9;
+            font-weight: 500;
+            padding: 15px 20px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .service-title::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-column.active .service-title::after {
+            transform: rotate(45deg);
+        }
+
+        .service-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .service-column.active .service-content {
+            max-height: 2000px;
+        }
+
+        .service-description {
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            color: #F0E9D9;
+            line-height: 1.5;
+            padding: 0 20px 15px 20px;
+            border-top: 1px solid #444;
+        }
+
+        .service-line {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .service-line:first-child {
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .service-column:hover {
+            background-color: #3a3a3a;
+        }
+
+        .service-column.active {
+            background-color: #444;
+        }
+
+        /* Коллаж */
+        .collage-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .collage-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .collage-item {
+            flex: 1;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .collage-img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .collage-item:hover .collage-img {
+            transform: scale(1.1);
+        }
+
+        /* Контакты */
+        .contacts-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: #262626;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .contacts-title::before,
+        .contacts-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 1px;
+            height: 16px;
+            background-color: #262626;
+            transform: translateY(-50%);
+        }
+
+        .contacts-title::before {
+            left: 25%;
+        }
+
+        .contacts-title::after {
+            right: 25%;
+        }
+
+        .contact-item {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: #262626;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .contact-item:hover {
+            background-color: #e0d9c9;
+        }
+
+        .contact-label {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .contact-value {
+            font-weight: 400;
+        }
+
+        /* Полноэкранный просмотр */
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .fullscreen-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            z-index: 3001;
+        }
+
+        .fullscreen-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        /* Медиа-запросы для адаптивности */
+        @media (min-width: 768px) {
+            body {
+                padding-top: 50px;
+                padding-bottom: 50px;
+            }
+            
+            .column, .contacts-column {
+                width: 400px;
+            }
+            
+            .goal-container {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            
+            .small-photo {
+                width: 160px;
+                flex-shrink: 0;
+            }
+            
+            .collage-img {
+                height: 100px;
+            }
+            
+            .contacts-title::before {
+                left: 30%;
+            }
+            
+            .contacts-title::after {
+                right: 30%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .column, .contacts-column {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .name {
+                font-size: 22px;
+            }
+            
+            .section-title {
+                font-size: 15px;
+            }
+            
+            .service-title {
+                font-size: 12px;
+                padding: 12px 15px;
+            }
+            
+            .collage-img {
+                height: 70px;
+            }
+            
+            .contacts-title::before {
+                left: 20%;
+            }
+            
+            .contacts-title::after {
+                right: 20%;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .name {
+                font-size: 20px;
+            }
+            
+            .action-button {
+                width: 130px;
+                font-size: 14px;
+            }
+            
+            .action-button::before,
+            .action-button::after {
+                width: 100px;
+            }
+            
+            .action-button:hover::before,
+            .action-button:hover::after {
+                width: 120px;
+            }
+            
+            .collage-img {
+                height: 60px;
+            }
+        }
+
+        /* Портретная ориентация */
+        @media (orientation: portrait) {
+            .photo {
+                max-height: 400px;
+            }
+        }
+
+        /* Ландшафтная ориентация */
+        @media (orientation: landscape) and (max-height: 500px) {
+            body {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+            
+            .column, .contacts-column {
+                margin-bottom: 20px;
+            }
+            
+            .photo {
+                max-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Модальное окно записи -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div class="modal-title">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ</div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label class="form-label">ФИО:</label>
+                    <input type="text" class="form-input" id="clientName" required placeholder="Введите ваше полное имя">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Номер телефона:</label>
+                    <input type="tel" class="form-input" id="clientPhone" required placeholder="+7 (XXX) XXX-XX-XX">
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">ЗАПИСАТЬСЯ</button>
+                <div class="success-message" id="successMessage">✅ Заявка отправлена! Скоро свяжемся с вами.</div>
+                <div class="error-message" id="errorMessage">❌ Ошибка отправки. Попробуйте еще раз.</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Боковое меню -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-item" onclick="scrollToSection('goal')">Моя цель</div>
+        <div class="menu-item" onclick="scrollToSection('services')">Услуги</div>
+        <div class="menu-item" onclick="scrollToSection('collage')">Стили</div>
+        <div class="menu-item" onclick="scrollToSection('contacts')">Контакты</div>
+    </div>
+
+    <div class="column" id="mainColumn">
+        <button class="menu-button" id="menuButton">
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+        </button>
+        
+        <!-- Верхняя секция -->
+        <div class="header-section">
+            <div class="name">Dorokhova Polina</div>
+            <div class="profession">personal stylist</div>
+            <img src="фото2.jpg" alt="Фото" class="photo">
+            <div class="quote">Стиль - искусство быть собой вне времени.</div>
+            <button class="action-button" onclick="openBookingModal()">записаться</button>
+        </div>
+
+        <!-- Секция цели -->
+        <div class="content-section" id="goal">
+            <div class="section-title">МОЯ ГЛАВНАЯ ЦЕЛЬ</div>
+            <div class="goal-container">
+                <img src="одежда.JPG" alt="Пример базового гардероба" class="small-photo">
+                <div class="goal-text">
+                    <div class="paragraph">Сформировать для клиента идеальный базовый гардероб для повседневной и комфортной жизни, где все вещи будут сочетаться друг с другом.</div>
+                    <div class="paragraph">Такой подход гарантировано уберет из вашей жизни мысль "мне нечего надеть". А также позволяет избавиться от "шопоголизма" т. е. от покупки вещи без определенной цели.</div>
+                    <div class="paragraph">Главное преимущество базового гардероба для меня в том, что каждый день можно выглядеть по разному, просто добавляя в образы аксессуары.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция услуг -->
+        <div class="content-section" id="services">
+            <div class="section-title">УСЛУГИ</div>
+            <div class="services-container">
+                <div class="service-column" onclick="toggleService(this)">
+                    <div class="service-title">РАЗБОР ГАРДЕРОБА</div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            <div class="service-line">МЕТОДИКА РАБОТЫ OFFLINE:</div>
+                            <div class="service-line">- Выявление целей запроса и составление плана работы</div>
+                            <div class="service-line">- Определяем сезон с которым работаем "весна-лето" или "осень-зима"</div>
+                            <div class="service-line">- Назначаем время и дату встречи, после чего я приезжаю к Вам и провожу ревизию вашего гардероба</div>
+                            <div class="service-line">- Составляем максимальное количество комплектов из того что есть</div>
+                            <div class="service-line">- После разбора составляем шопинг-лист для приобретения недостающих вещей и аксессуаров</div>
+                            <div class="service-line">МЕТОДИКА РАБОТЫ ONLINE:</div>
+                            <div class="service-line">- Выявление целей запроса и составление плана работы</div>
+                            <div class="service-line">- Определяем сезон с которым работаем "весна-лето" или "осень-зима"</div>
+                            <div class="service-line">- Далее вы фотографируете все имеющиеся вещи на однотонном фоне, после чего я составляю образы и отправляю вам</div>
+                            <div class="service-line">- Формируем шопинг-лист для приобретения недостающих вещей и аксессуаров</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-column" onclick="toggleService(this)">
+                    <div class="service-title">ШОППИНГ-СОПРОВОЖДЕНИЕ</div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            <div class="service-line">МЕТОДИКА РАБОТЫ ONLINE:</div>
+                            <div class="service-line">- Консультация</div>
+                            <div class="service-line">- Составление шопинг-листа и согласование каждой позиции</div>
+                            <div class="service-line">- Далее я отправляю вам шопинг-лист из рекомендуемых мной вещей</div>
+                            <div class="service-line">- После чего вы отправляетесь в магазин или заказываете вещи онлайн, и в теченее месяца Вы можете обратиться ко мне за консультацией по поводу купленных вещей</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-column" onclick="toggleService(this)">
+                    <div class="service-title">СТИЛИЗАЦИЯ ПЕРСОНАЛЬНЫХ СЪЕМОК</div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            <div class="service-line">- Анализ запроса</div>
+                            <div class="service-line">- Подбор образа по представленому мудборду (коллаж из изображений, цветов, текста и других визуальных элементов, который помогает передать определенную идею, стиль или атмосферу.)или без него</div>
+                            <div class="service-line">- Закупка вещей и привоз всех изделий на площадку</div>
+                            <div class="service-line">- Работа на съемке: я отпариваю вещи, контролирую состояние образа в кадре, помагаю в переодевании</div>
+                            <div class="service-line">- Сбор вещей с площадки и их возврат в магазин (при желании вещи можно выкупить как комплектом так и по отдельности)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-column" onclick="toggleService(this)">
+                    <div class="service-title">ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ</div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            <div class="service-line">- уберем неподходящее, добавим нужное.</div>
+                            <div class="service-line">- соберем универсальные продукты в косметичку для ежедневного макияжа + продемонстрирую технику нанесения тех или иных продуктов, конкретно под ваши черты лица.</div>
+                            <div class="service-line">- расскажу про особенности подготовки кожи к макияжу и как сохранить стойкость продуктов на лице как можно дольше.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция коллажа -->
+        <div class="content-section" id="collage">
+            <div class="section-title">СТИЛИ, КОТОРЫЕ МНЕ НРАВЯТСЯ</div>
+            <div class="collage-container">
+                <div class="collage-row">
+                    <div class="collage-item" onclick="openFullscreen('IMG_1.jpg')">
+                        <img src="IMG_1.jpg" alt="Фото 1" class="collage-img">
+                    </div>
+                    <div class="collage-item" onclick="openFullscreen('IMG_2.jpg')">
+                        <img src="IMG_2.JPG" alt="Фото 2" class="collage-img">
+                    </div>
+                    <div class="collage-item" onclick="openFullscreen('IMG_3.jpg')">
+                        <img src="IMG_3.jpg" alt="Фото 3" class="collage-img">
+                    </div>
+                </div>
+                <div class="collage-row">
+                    <div class="collage-item" onclick="openFullscreen('IMG_4.jpg')">
+                        <img src="IMG_4.jpg" alt="Фото 4" class="collage-img">
+                    </div>
+                    <div class="collage-item" onclick="openFullscreen('IMG_5.jpg')">
+                        <img src="IMG_5.jpg" alt="Фото 5" class="collage-img">
+                    </div>
+                    <div class="collage-item" onclick="openFullscreen('IMG_6.jpg')">
+                        <img src="IMG_6.jpg" alt="Фото 6" class="collage-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для полноэкранного просмотра -->
+        <div class="fullscreen-modal" id="fullscreenModal">
+            <button class="fullscreen-close" onclick="closeFullscreen()">&times;</button>
+            <img class="fullscreen-img" id="fullscreenImg" src="" alt="Полноэкранное фото">
+        </div>
+    </div>
+
+    <!-- Контактная колонка -->
+    <div class="contacts-column" id="contacts">
+        <div class="contacts-title">КОНТАКТЫ</div>
+        <div class="contact-item" onclick="openPhone()">
+            <div class="contact-label">Телефон:</div>
+            <div class="contact-value">+7 (991) 227-63-78</div>
+        </div>
+        <div class="contact-item" onclick="openWhatsApp()">
+            <div class="contact-label">WhatsApp:</div>
+            <div class="contact-value">+7 (991) 227-63-78</div>
+        </div>
+        <div class="contact-item" onclick="openEmail()">
+            <div class="contact-label">Email:</div>
+            <div class="contact-value">p.dorokhova@icloud.com</div>
+        </div>
+        <div class="contact-item" onclick="openTelegram()">
+            <div class="contact-label">Telegram:</div>
+            <div class="contact-value">@Dorokhovastylist</div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript код остается таким же как в предыдущей версии
+        const menuButton = document.getElementById('menuButton');
+        const sideMenu = document.getElementById('sideMenu');
+        const mainColumn = document.getElementById('mainColumn');
+        const bookingModal = document.getElementById('bookingModal');
+        const bookingForm = document.getElementById('bookingForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        function openBookingModal() {
+            bookingModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            bookingModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            resetForm();
+        }
+
+        function resetForm() {
+            bookingForm.reset();
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'ЗАПИСАТЬСЯ';
+        }
+
+        bookingModal.addEventListener('click', function(event) {
+            if (event.target === bookingModal) {
+                closeModal();
+            }
+        });
+
+        bookingForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+
+            if (!name || !phone) {
+                alert('Пожалуйста, заполните все поля');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'ОТПРАВКА...';
+
+            try {
+                const response = await fetch('https://formspree.io/f/mgvjyjoy', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        phone: phone,
+                        _subject: 'Новая заявка на запись',
+                        _replyto: 'p.dorokhova@icloud.com'
+                    })
+                });
+
+                if (response.ok) {
+                    successMessage.style.display = 'block';
+                    errorMessage.style.display = 'none';
+                    
+                    setTimeout(() => {
+                        closeModal();
+                    }, 3000);
+                } else {
+                    throw new Error('Ошибка отправки');
+                }
+            } catch (error) {
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'ЗАПИСАТЬСЯ';
+            }
+        });
+
+        menuButton.addEventListener('click', function() {
+            sideMenu.classList.toggle('open');
+            mainColumn.classList.toggle('menu-open');
+            menuButton.classList.toggle('active');
+        });
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+            sideMenu.classList.remove('open');
+            mainColumn.classList.remove('menu-open');
+            menuButton.classList.remove('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!sideMenu.contains(event.target) && !menuButton.contains(event.target) && sideMenu.classList.contains('open')) {
+                sideMenu.classList.remove('open');
+                mainColumn.classList.remove('menu-open');
+                menuButton.classList.remove('active');
+            }
+        });
+
+        function openPhone() {
+            window.open('tel:+79197776270');
+        }
+
+        function openWhatsApp() {
+            window.open('https://wa.me/79197776270');
+        }
+
+        function openEmail() {
+            window.open('mailto:p.dorokhova@icloud.com');
+        }
+
+        function openTelegram() {
+            window.open('https://t.me/Dorokhovastylist');
+        }
+
+        function toggleService(element) {
+            const allServices = document.querySelectorAll('.service-column');
+            allServices.forEach(service => {
+                if (service !== element && service.classList.contains('active')) {
+                    service.classList.remove('active');
+                }
+            });
+            
+            element.classList.toggle('active');
+            
+            if (element.classList.contains('active')) {
+                setTimeout(() => {
+                    const activeService = document.querySelector('.service-column.active');
+                    if (activeService) {
+                        activeService.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'nearest'
+                        });
+                    }
+                }, 100);
+            }
+        }
+
+        function openFullscreen(imgSrc) {
+            const fullscreenModal = document.getElementById('fullscreenModal');
+            const fullscreenImg = document.getElementById('fullscreenImg');
+            
+            fullscreenImg.src = imgSrc;
+            fullscreenModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFullscreen() {
+            const fullscreenModal = document.getElementById('fullscreenModal');
+            fullscreenModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('fullscreenModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeFullscreen();
+            }
+        });
+    </script>
+</body>
+</html>
